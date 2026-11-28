@@ -1,0 +1,44 @@
+/* Sandbox chrome only — never styles Radion components themselves. */
+.sb { --sb-canvas: var(--color-bg-secondary); --sb-chrome: var(--color-bg-primary); --sb-line: var(--color-border-secondary);
+  font-family: var(--font-family); color: var(--color-text-primary); background: var(--sb-canvas);
+  display: grid; grid-template-columns: 232px 1fr; min-height: 100vh; }
+.sb[data-canvas="white"] { --sb-canvas: #fff; }
+.sb[data-canvas="grey"]  { --sb-canvas: var(--neutral-200); }
+.sb[data-canvas="dark"]  { --sb-canvas: #0b0f17; --sb-chrome: #0b0f17; --sb-line: #1f2937; color: #e5e7eb; }
+.sb[data-canvas="dark"] .sb-spec { background: #0f1520; border-color: #1f2937; }
+.sb[data-canvas="dark"] .sb-label, .sb[data-canvas="dark"] .sb-lede, .sb[data-canvas="dark"] .sb-rail a { color: #9ca3af; }
+.sb[data-canvas="dark"] .sb-rail a.on { color: #fff; background: #1f2937; }
+
+.sb-rail { position: sticky; top: 0; height: 100vh; overflow-y: auto; padding: 24px 12px; border-right: 1px solid var(--sb-line); background: var(--sb-chrome); box-sizing: border-box; }
+.sb-brand { font-weight: 700; font-size: 16px; padding: 0 12px 4px; letter-spacing: -0.01em; }
+.sb-sub { font-size: 12px; color: var(--color-text-quaternary); padding: 0 12px 20px; }
+.sb-rail h6 { margin: 16px 12px 6px; font-size: 10px; letter-spacing: .1em; text-transform: uppercase; color: var(--neutral-400); font-weight: 600; }
+.sb-rail a { display: block; padding: 6px 12px; border-radius: 6px; font-size: 13px; color: var(--color-text-tertiary); text-decoration: none; }
+.sb-rail a:hover { background: var(--color-bg-tertiary); }
+.sb-rail a.on { background: var(--color-bg-brand-primary); color: var(--brand-600); font-weight: 600; }
+
+.sb-main { padding: 0 48px 120px; min-width: 0; }
+.sb-bar { position: sticky; top: 0; z-index: 20; display: flex; gap: 20px; align-items: center; padding: 14px 0; margin-bottom: 8px; background: color-mix(in srgb, var(--sb-canvas) 88%, transparent); backdrop-filter: blur(8px); border-bottom: 1px solid var(--sb-line); }
+.sb-bar .grow { flex: 1; font-size: 13px; color: var(--color-text-quaternary); }
+.sb-seg { display: inline-flex; border: 1px solid var(--sb-line); border-radius: 8px; overflow: hidden; background: var(--sb-chrome); }
+.sb-seg button { border: 0; background: transparent; padding: 6px 12px; font: 500 12px var(--font-family); color: var(--color-text-tertiary); cursor: pointer; }
+.sb[data-canvas="dark"] .sb-seg button { color: #9ca3af; }
+.sb-seg button.on { background: #111927; color: #fff; }
+.sb-seg-label { font-size: 11px; text-transform: uppercase; letter-spacing: .08em; color: var(--neutral-400); margin-right: -10px; }
+
+.sb-sec { padding-top: 56px; scroll-margin-top: 56px; }
+.sb-sec h2 { font-size: 28px; line-height: 1.15; letter-spacing: -0.02em; margin: 0 0 6px; font-weight: 700; }
+.sb-lede { margin: 0 0 24px; color: var(--color-text-tertiary); font-size: 14px; max-width: 60ch; }
+.sb-spec { background: var(--sb-chrome); border: 1px solid var(--sb-line); border-radius: 14px; padding: 24px; margin-bottom: 16px; }
+.sb-label { font-size: 11px; font-weight: 600; text-transform: uppercase; letter-spacing: .08em; color: var(--neutral-500); margin: 0 0 14px; }
+.sb-row { display: flex; flex-wrap: wrap; gap: 16px; align-items: center; }
+.sb-row + .sb-label { margin-top: 24px; }
+.sb-col { display: flex; flex-direction: column; gap: 20px; }
+.sb-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 24px; align-items: start; }
+.sb-w { width: 100%; max-width: 360px; }
+.sb-frame { height: 640px; border: 1px solid var(--sb-line); border-radius: 10px; overflow: hidden; display: flex; }
+.sb-icons { display: grid; grid-template-columns: repeat(auto-fill, minmax(64px, 1fr)); gap: 4px; }
+.sb-icons span { display: grid; place-items: center; height: 56px; border-radius: 8px; color: var(--color-text-secondary); }
+.sb-icons span:hover { background: var(--color-bg-tertiary); }
+.sb[data-canvas="dark"] .sb-icons span { color: #d1d5db; }
+@media (max-width: 900px) { .sb { grid-template-columns: 1fr; } .sb-rail { display: none; } .sb-main { padding: 0 20px 80px; } }
